@@ -1,0 +1,8 @@
+/node_modules
+/tests
+/.env
+/database/database.sqlite
+/storage/logs/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/cache/data/*

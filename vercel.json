@@ -1,0 +1,32 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "regions": ["sin1"],
+    "builds": [
+        {
+            "src": "/api/index.php",
+            "use": "vercel-php@0.9.0",
+            "config": { "excludeFiles": "{public/build/assets/**,public/pdfjs/**,node_modules/**,tests/**,storage/**/*.log}" }
+        },
+        { "src": "/public/**", "use": "@vercel/static" }
+    ],
+    "routes": [
+        { "src": "/build/(.*)", "dest": "/public/build/$1", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } },
+        { "src": "/pdfjs/(.*)", "dest": "/public/pdfjs/$1" },
+        { "src": "/(favicon\\.svg|robots\\.txt)", "dest": "/public/$1" },
+        { "src": "/(.*)", "dest": "/api/index.php" }
+    ],
+    "env": {
+        "APP_ENV": "production",
+        "APP_DEBUG": "false",
+        "APP_CONFIG_CACHE": "/tmp/config.php",
+        "APP_EVENTS_CACHE": "/tmp/events.php",
+        "APP_PACKAGES_CACHE": "/tmp/packages.php",
+        "APP_ROUTES_CACHE": "/tmp/routes.php",
+        "APP_SERVICES_CACHE": "/tmp/services.php",
+        "VIEW_COMPILED_PATH": "/tmp",
+        "DB_CONNECTION": "pgsql",
+        "SESSION_DRIVER": "database",
+        "CACHE_STORE": "database",
+        "LOG_CHANNEL": "stderr"
+    }
+}
